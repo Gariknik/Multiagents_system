@@ -26,9 +26,6 @@ flowchart TD
 
 ```text
 Multiagents_system/
-├── .env                  # BOT_TOKEN, OWNER_CHAT_ID, OWNER_BOT_TOKEN, LLM_PROVIDER, моделі та ключі
-├── .env.example          # Шаблон змінних середовища
-├── .gitignore            # Виключення .venv, .env, __pycache__
 ├── requirements.txt      # Залежності (aiogram>=3.4.0, python-dotenv>=1.0.0, openai>=1.50.0)
 ├── config.py             # Конфігурація Telegram-ботів (основний + бот власника) та LLM-провайдерів
 ├── llm_client.py         # Універсальний OpenAI-сумісний LLM-клієнт (Ollama / Gemini / OpenAI / OpenRouter)
@@ -144,7 +141,7 @@ python -m venv .venv
 ```
 
 ### 2. Налаштування `.env`
-Скопіюйте `.env.example` у `.env` та заповніть параметри:
+Створіть у корені проєкту локальний файл `.env` та заповніть параметри:
 ```env
 # Основний Telegram-бот кав'ярні (@BotFather)
 BOT_TOKEN=your_coffee_bot_token_here
