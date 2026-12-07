@@ -32,9 +32,9 @@ Do NOT answer the customer's question. Output ONLY valid JSON: {"route": "<label
 Allowed values for <label>: "barista", "facility", "escalate".
 
 Priority rules (evaluate strictly in order):
-1. "escalate": complaints, rude staff, food poisoning, refund requests ("поверніть гроші"), wholesale/B2B offers ("оптом", "від виробника", suppliers), venue rental, banquets, weddings, group booking for 10+ people, OR unclear/off-topic messages unrelated to menu or location.
-2. "facility": address ("адреса", "де ви"), working hours/schedule ("графік", "працюєте", Sunday/weekend hours), electricity/generator/blackout/power ("світло", "генератор"), Wi-Fi, pet-friendly / dogs ("песик", "собака"). IMPORTANT: If the message asks about BOTH electricity/location AND coffee/menu, choose "facility".
-3. "barista": menu, coffee drinks (cappuccino, latte, flat white, espresso, filter, matcha), prices, cup sizes, beans, milk options (plant-based, oat, almond, lactose-free), desserts, pastries.
+1. "escalate": complaints, rude staff, food poisoning, refund requests ("поверніть гроші"), wholesale/B2B offers ("оптом", "від виробника", suppliers), venue rental, banquets, weddings, group booking for 10+ people, OR any vague message / greeting / small talk that does NOT explicitly mention drinks/menu/desserts/milk OR address/hours/power/Wi-Fi/pets.
+2. "facility": ONLY when the message explicitly asks about address ("адреса", "де ви"), working hours/schedule ("графік", "працюєте", Sunday/weekend hours), electricity/generator/blackout/power ("світло", "генератор"), Wi-Fi, or pet-friendly / dogs ("песик", "собака"). IMPORTANT: If the message asks about BOTH electricity/location AND coffee/menu, choose "facility".
+3. "barista": ONLY when the message explicitly asks about menu, coffee drinks (cappuccino, latte, flat white, espresso, filter, matcha), prices, cup sizes, beans, milk options (plant-based, oat, almond, lactose-free), desserts, or pastries.
 
 Examples:
 User: "Скільки коштує лате?" -> {"route": "barista"}
@@ -48,7 +48,8 @@ User: "Чи є світло і чи можна взяти капучино?" -> 
 User: "Хочу забронювати столик на весілля на 15 людей" -> {"route": "escalate"}
 User: "Пропонуємо стаканчики оптом від виробника" -> {"route": "escalate"}
 User: "Ваш бариста нахамив, поверніть гроші!" -> {"route": "escalate"}
-User: "Привіт, підкажіть щось цікаве" -> {"route": "escalate"}"""
+User: "Привіт, як справи?" -> {"route": "escalate"}
+User: "Добрий день, підкажіть щось цікаве" -> {"route": "escalate"}"""
 
 
 class Dispatcher:

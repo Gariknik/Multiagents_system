@@ -20,8 +20,8 @@ PROVIDER_DEFAULTS: dict[str, dict[str, str]] = {
         "api_key_env": "OLLAMA_API_KEY",
         "default_api_key": "ollama",
         "router_model": "llama3.2:3b",
-        "barista_model": "llama3.2:3b",
-        "facility_model": "llama3.2:3b",
+        "barista_model": "gemma2:2b",
+        "facility_model": "qwen2.5:1.5b",
     },
     "gemini": {
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
@@ -36,7 +36,7 @@ PROVIDER_DEFAULTS: dict[str, dict[str, str]] = {
         "api_key_env": "OPENAI_API_KEY",
         "default_api_key": "",
         "router_model": "gpt-4o-mini",
-        "barista_model": "gpt-4o-mini",
+        "barista_model": "gpt-4.1-mini",
         "facility_model": "gpt-4o-mini",
     },
     "openrouter": {
@@ -44,8 +44,8 @@ PROVIDER_DEFAULTS: dict[str, dict[str, str]] = {
         "api_key_env": "OPENROUTER_API_KEY",
         "default_api_key": "",
         "router_model": "google/gemini-2.5-flash-lite",
-        "barista_model": "google/gemini-2.5-flash",
-        "facility_model": "google/gemini-2.5-flash",
+        "barista_model": "anthropic/claude-3.5-haiku",
+        "facility_model": "openai/gpt-4o-mini",
     },
 }
 
